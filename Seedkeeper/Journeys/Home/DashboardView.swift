@@ -18,8 +18,10 @@ enum SecretSearchMode {
 
 enum SecretSearchFilterOptions: String, CaseIterable, Hashable, HumanReadable {
     case allTypes
-    case mnemonic
     case password
+    case mnemonic
+    case descriptor
+    case data
     
     func humanReadableName() -> String {
         switch self {
@@ -29,6 +31,10 @@ enum SecretSearchFilterOptions: String, CaseIterable, Hashable, HumanReadable {
             return String(localized: "mnemonic")
         case .password:
             return String(localized: "password")
+        case .descriptor:
+            return String(localized: "descriptor")
+        case .data:
+            return String(localized: "data")
         }
     }
 }
@@ -61,6 +67,10 @@ struct DashboardView: View {
             return secret.type == .bip39Mnemonic || (secret.type == .masterseed && secret.subtype == 0x01)
         case .password:
             return secret.type == .password
+        case .descriptor:
+            return secret.type == .walletDescriptor
+        case .data:
+            return secret.type == .data
         }
     }
     

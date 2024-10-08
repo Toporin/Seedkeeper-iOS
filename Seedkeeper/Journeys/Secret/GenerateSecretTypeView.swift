@@ -29,7 +29,7 @@ struct GenerateSecretTypeView: View {
                 
                 // Use buttons
                 MenuButton(
-                    title: String(localized: "passwordTitle"),
+                    title: String(localized: "password"),
                     iconName: "ic_3DotsUnderlined",
                     iconWidth: 50,
                     iconHeight: 50,
@@ -45,7 +45,7 @@ struct GenerateSecretTypeView: View {
                     .frame(height: 24)
                 
                 MenuButton(
-                    title: String(localized: "mnemonicTitle"),
+                    title: String(localized: "mnemonic"),
                     iconName: "ic_leaf",
                     iconWidth: 50,
                     iconHeight: 50,
@@ -62,7 +62,7 @@ struct GenerateSecretTypeView: View {
                 
                 if (secretCreationMode == SecretCreationMode.manualImport){
                     MenuButton(
-                        title: String(localized: "descriptorTitle"),
+                        title: String(localized: "descriptor"),
                         iconName: "ic_descriptor_svg",
                         iconWidth: 50,
                         iconHeight: 50,
@@ -80,7 +80,7 @@ struct GenerateSecretTypeView: View {
                 
                 if (secretCreationMode == SecretCreationMode.manualImport){
                     MenuButton(
-                        title: String(localized: "dataTitle"),
+                        title: String(localized: "data"),
                         iconName: "ic_data_svg",
                         iconWidth: 50,
                         iconHeight: 50,
