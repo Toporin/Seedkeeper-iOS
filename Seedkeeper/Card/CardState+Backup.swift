@@ -127,13 +127,13 @@ extension CardState {
                 logger.error("\(String(localized: "nfcWrongPinWithTriesLeft")) \(retryCounter)", tag: "onImportSecretsToBackupCard")
             }
             DispatchQueue.main.async {
-                self.pinForMasterCard = nil
+                self.pinForBackupCard = nil
             }
         } catch CardError.pinBlocked {
             self.session?.stop(errorMessage: "\(String(localized: "nfcWrongPinBlocked"))")
             logger.error("\(String(localized: "nfcWrongPinBlocked"))", tag: "onImportSecretsToBackupCard")
             DispatchQueue.main.async {
-                self.pinForMasterCard = nil
+                self.pinForBackupCard = nil
             }
         } catch let error {
             session?.stop(errorMessage: "\(String(localized: "nfcErrorOccured")) \(error.localizedDescription)")
@@ -208,14 +208,6 @@ extension CardState {
                     let minIndex = exportIndex
                     for index in minIndex ..< secretHeaders.count {
                         let secretHeader = secretHeaders[index]
-                        
-//                        // check secret type: skip backup authentikey
-//                        // TODO: perform these checks before initiating scan session for performance
-//                        // TODO: skip all pubkeys or only the backup authentikey?
-//                        if secretHeader.type == .pubkey {
-//                            logger.info("Skip export pubkey with label: '\(secretHeader.label)'", tag: "requestExportSecretsForBackup")
-//                            continue
-//                        }
                         
                         let encryptedSecretObject = try cmdSet.seedkeeperExportSecret(sid: secretHeader.sid, sidPubkey: authentikeySid)
                         
