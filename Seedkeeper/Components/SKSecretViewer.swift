@@ -154,7 +154,6 @@ struct SKSecretViewer: View {
                 
                 // MARK: show "main" secret content as text, starred text, editable text, SeedQR code or normal QR code
                 if isEditable {
-                    //TextField(String(localized: "placeholder.yourSecret"), text: $contentText, axis: .vertical)
                     TextField(placeholder, text: $contentText, axis: .vertical)
                     .padding()
                     .background(.clear)
@@ -165,7 +164,7 @@ struct SKSecretViewer: View {
                     .lineLimit(2...10)
                     
                 } else if contentText.isEmpty {
-                    Text(String(localized: "helpMsgToExportSecret"))
+                    Text(placeholder)
                         .foregroundColor(Color.gray)
                         .multilineTextAlignment(.center)
                         .padding()

@@ -135,7 +135,11 @@ struct GenerateMnemonicView: View {
                         Spacer()
                             .frame(height: 60)
                         
-                        SKSecretViewer(secretType: .masterseed, contentText: $seedPhrase, isEditable: generatorModeNavData.secretCreationMode == .manualImport, placeholder: "Mnemonic")
+                        if generatorModeNavData.secretCreationMode == .manualImport {
+                            SKSecretViewer(secretType: .masterseed, contentText: $seedPhrase, isEditable: true, placeholder: String(localized: "mnemonic"))
+                        } else {
+                            SKSecretViewer(secretType: .masterseed, contentText: $seedPhrase, isEditable: false, placeholder: String(localized: "helpMsgToGenerateSecret"))
+                        }
 
                         Spacer()
                             .frame(height: 16)

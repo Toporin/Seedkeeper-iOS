@@ -120,8 +120,8 @@ struct ShowSecretView: View {
                         )
                     }else {
                         // empty secret field
-                        SKSecretViewer(secretType: .password, // TODO: use something else?
-                                       contentText: .constant(""))
+                        SKSecretViewer(secretType: .password, contentText: .constant(""),
+                                       isEditable: false, placeholder: String(localized: "helpMsgToExportSecret"))
                     }
                     
                     Spacer()

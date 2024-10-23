@@ -222,7 +222,11 @@ struct GeneratePasswordView: View {
                         Spacer()
                             .frame(height: 16)
                         
-                        SKSecretViewer(secretType: .password, contentText: $password, isEditable: generatorModeNavData.secretCreationMode == .manualImport, placeholder: "Password")
+                        if generatorModeNavData.secretCreationMode == .manualImport {
+                            SKSecretViewer(secretType: .password, contentText: $password, isEditable: true, placeholder: String(localized: "password"))
+                        } else {
+                            SKSecretViewer(secretType: .password, contentText: $password, isEditable: false, placeholder: String(localized: "helpMsgToGenerateSecret"))
+                        }
 
                         Spacer()
                             .frame(height: 16)
