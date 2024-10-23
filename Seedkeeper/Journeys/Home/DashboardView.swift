@@ -88,6 +88,7 @@ struct DashboardView: View {
                 HStack {
                     TextField(String(localized: "search"), text: $searchText)
                         .disableAutocorrection(true)
+                        .autocapitalization(.none)
                         .padding(12)
                         .background(Color.white)
                         .cornerRadius(20)

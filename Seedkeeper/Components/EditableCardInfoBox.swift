@@ -179,6 +179,7 @@ struct EditableCardInfoBox: View {
 //                                print("TextField onChange:  \(editableText)") // TODO: debug
                             }
                             .disableAutocorrection(true)
+                            .autocapitalization(.none)
                             .textFieldStyle(PlainTextFieldStyle())
                             .padding(.leading, 16)
                         }

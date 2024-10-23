@@ -160,6 +160,7 @@ struct SKSecretViewer: View {
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
                     .disableAutocorrection(true)
+                    .autocapitalization(.none)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .lineLimit(2...10)
                     
