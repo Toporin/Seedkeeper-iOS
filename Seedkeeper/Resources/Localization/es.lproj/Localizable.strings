@@ -1,0 +1,391 @@
+/*
+ * Loco ios export: iOS Localizable.strings
+ * Project: Seedkeeper
+ * Locale: es, Spanish (Colombia - Bogotá)
+ * Exported by: lionel delvaux
+ * Exported at: Fri, 21 Jun 2024 15:01:35 +0200
+ */
+
+/* loco:66267000f181e63519066a1c */
+"clickNScan" = "Haga clic\n&\nEscanee";
+
+/* loco:662670246408d32421045c22 */
+"noSeedKeeperYet" = "¿Aún no tiene una tarjeta Seedkeeper? Haga clic aquí para comprar una.";
+
+/* loco:66267047fae466e2440f92d6 */
+"cardInfo" = "Información de la tarjeta";
+
+/* loco:6626705d01abee2360015f62 */
+"makeABackup" = "Hacer una copia de seguridad";
+
+/* loco:6626706e1c8a40d7f00615a2 */
+"settings" = "Configuración";
+
+/* loco:66267084bd092128700b3b63 */
+"howToUse" = "Cómo usar Seedkeeper";
+
+/* loco:66267098551f396eef00c062 */
+"termsOfService" = "Términos de servicio";
+
+/* loco:662670a9dccdc37fd50b2df2 */
+"privacyPolicy" = "Política de privacidad";
+
+/* loco:662670cab057cfa24604bb44 */
+"allOurProducts" = "Todos nuestros \\nproductos";
+
+/* loco:662670fa8d86e4a83108ed02 */
+"settings.showIntroduction" = "Mostrar las pantallas de introducción";
+
+/* loco:662671167c5770c6aa0797d2 */
+"settings.showIntroductionSubtitle" = "Debe reiniciar la aplicación";
+
+/* loco:662671324b5cb03ebe0ccee3 */
+"settings.toggle.starterIntro" = "Introducción inicial";
+
+/* loco:6626714c4b5cb03ebe0ccee6 */
+"settings.expertMode" = "Modo experto";
+
+/* loco:662671636e8f368f230f8642 */
+"settings.expertModeSubtitle" = "Obtenga acceso a funciones avanzadas en la aplicación";
+
+/* loco:662671806e8f368f230f8644 */
+"settings.debugMode" = "Modo de depuración";
+
+/* loco:662671924b5cb03ebe0ccee9 */
+"settings.debugModeSubtitle" = "Activar la recopilación de registros detallados";
+
+/* loco:662671a86effc221f10fc832 */
+"settings.showLogs" = "Mostrar registros";
+
+/* loco:662671d416d2dea092017ef2 */
+"setup" = "Configuración";
+
+/* loco:662671e44b5cb03ebe0cceeb */
+"createPinCode" = "<b>CREAR</b> un código PIN";
+
+/* loco:662671fe16d2dea092017ef4 */
+"createPinCodeSubtitle" = "Cree un código PIN para proteger el acceso a su tarjeta inteligente Seedkeeper.";
+
+/* loco:66267215071dcb80720b3902 */
+"placeholder.enterPinCode" = "Ingrese su código PIN (4-16 caracteres)";
+
+/* loco:662672227063c56921038c92 */
+"next" = "Siguiente";
+
+/* loco:662672537063c56921038c94 */
+"confirmPinCode" = "Confirmar el código PIN";
+
+/* loco:6626727127488ff9c106a9b2 */
+"confirmPinCodeSubtitle" = "Confirme su código PIN para proteger el acceso a su tarjeta inteligente Seedkeeper.";
+
+/* loco:6626728f7063c56921038c96 */
+"placeholder.confirmPinCode" = "Confirme su código PIN (4-16 caracteres)";
+
+/* loco:6626729a20dd94ed4e0e7036 */
+"confirm" = "Confirmar";
+
+/* loco:662672c9071dcb80720b3906 */
+"invalidPinCode" = "El código PIN debe tener entre 4 y 16 caracteres.";
+
+/* loco:662672e6370954e54b02acb2 */
+"pinCodeDoesNotMatch" = "Los códigos PIN no coinciden. Por favor, intente nuevamente.";
+
+/* loco:6633c25440e4c9cb1607be22 */
+"unlockWithFaceIdSubtitle" = "¿Desea permitir que Seedkeeper se desbloquee usando Face ID?";
+
+/* loco:6633c2774b2295877f02b712 */
+"unlockWithFaceIdTitle" = "Desbloquear con Face ID";
+
+/* loco:6633c6ee975a61bb9e020d42 */
+"notNow" = "Ahora no";
+
+/* loco:6633c6fbbcc8236fe00b3ff4 */
+"enable" = "Habilitar";
+
+/* loco:666714dfacd631de33022b22 */
+"manageYourSecret" = "<b>Gestionar su secreto</b>";
+
+/* loco:6667156a33cd12d33f0b4fc2 */
+"secretInfoSubtitle" = "Información del secreto y acciones relacionadas";
+
+/* loco:66671575eabee72199071082 */
+"label" = "Etiqueta";
+
+/* loco:6667159214042f0ad809f327 */
+"mnemonicSize" = "Tamaño de la frase mnemotécnica";
+
+/* loco:666715bdeabee72199071084 */
+"passphrase" = "Frase de contraseña";
+
+/* loco:666716925b15d6c5b70d6104 */
+"delete" = "Eliminar";
+
+/* loco:6667169d78caae5cda0798d4 */
+"show" = "Mostrar";
+
+/* loco:666716bc49ac3107be05f842 */
+"mySecretViewTitle" = "Mis secretos";
+
+/* loco:666717017469dfeef4072642 */
+"generateSecret" = "<b>GENERAR</b> un secreto";
+
+/* loco:66671722f51ed96b09066322 */
+"generateSecretInfoSubtitle" = "Le permite generar e importar rápidamente un nuevo secreto.";
+
+/* loco:6667172fa6c817f6e007dab2 */
+"back" = "Atrás";
+
+/* loco:66671810b7cf2a43fd01b5d2 */
+"12words" = "12 palabras";
+
+/* loco:6667181ced9047be710077e2 */
+"18words" = "18 palabras";
+
+/* loco:66671826ffbc6271d10d48a2 */
+"24words" = "24 palabras";
+
+/* loco:6667187ae374f74c83004db2 */
+"selectMnemonicSize" = "Seleccionar tamaño de frase mnemotécnica";
+
+/* loco:66671891bbad4531970d2dd2 */
+"generate" = "Generar";
+
+/* loco:6667189a4862d21570050882 */
+"import" = "Importar";
+
+/* loco:66671917280916414e06e2f2 */
+"generateMnemonicSecret" = "<b>GENERAR</b> una frase mnemotécnica";
+
+/* loco:6667193a3dce1269c4097b92 */
+"generatePasswordSecret" = "<b>GENERAR</b> una contraseña";
+
+/* loco:6667197b0ab314c3800c6902 */
+"generateMnemonicSecretInfoSubtitle" = "Le permite generar e importar rápidamente una frase mnemotécnica.";
+
+/* loco:666719a75860941826000578 */
+"generatePasswordSecretInfoSubtitle" = "Le permite generar e importar rápidamente una nueva contraseña.";
+
+/* loco:66671a02a42764c90b05f4a2 */
+"generateSecretViewTitle" = "Generar";
+
+/* loco:66671a53e990098c8a0f0542 */
+"congrats" = "<b>¡Felicitaciones!</b>";
+
+/* loco:66671a70f9b43252dd0748f2 */
+"generateSecretSuccessInfoSubtitle" = "El siguiente secreto se ha importado exitosamente en su Seedkeeper.";
+
+/* loco:66671a7e5fb551839f05cd32 */
+"home" = "Inicio";
+
+/* loco:66671be0553ce5b23a01be62 */
+"pinCode" = "Código PIN";
+
+/* loco:66671ca429af43b642060553 */
+"pinCodeSubtitle" = "Ingrese su código PIN";
+
+/* loco:66671cb37aed91d70f087e03 */
+"placeholder.pinCode" = "1234";
+
+/* loco:66671ce81cb0e7f62907e262 */
+"pinCodeViewTitle" = "Código PIN";
+
+/* loco:66671d59b0348a72f50ef6f2 */
+"manageSecretsSubtitle" = "Gestione sus secretos relacionados con criptomonedas al alcance de su mano con Seedkeeper.";
+
+/* loco:66671d8e8ba87798910f2d72 */
+"mySecretsList" = "Mi lista de secretos";
+
+/* loco:66671dbb01df2010b100dcf2 */
+"addSecretSubtitle" = "Genere y guarde un nuevo secreto o simplemente importe uno existente a su Seedkeeper.";
+
+/* loco:66671dcd9d81d41db6015f82 */
+"generateASecret" = "Generar un secreto";
+
+/* loco:66671de21ed87dcb570baa32 */
+"generateASecretSubtitle" = "Le permite generar e importar rápidamente un nuevo secreto.";
+
+/* loco:66671df3c2e340f7660b4de2 */
+"importASecret" = "Importar un secreto";
+
+/* loco:66671e067b002ec314054163 */
+"importASecretSubtitle" = "Le permite importar un secreto existente a su Seedkeeper.";
+
+/* loco:66671e34c2e340f7660b4de4 */
+"howToUseSeedkeeper" = "Cómo usar Seedkeeper";
+
+/* loco:66671e4b86fe4c5b9504d842 */
+"addSecretViewTitle" = "Agregar secreto";
+
+/* loco:66756b60d744bdaf46081882 */
+"nfcSecretsListSuccess" = "¡Tarjeta escaneada exitosamente!";
+
+/* loco:66756b87d744bdaf46081884 */
+"nfcErrorOccured" = "Ocurrió un error al escanear";
+
+/* loco:66756c081ed3869f280e62e4 */
+"nfcBackupCardPairedSuccess" = "¡Tarjeta de respaldo emparejada exitosamente!";
+
+/* loco:66756c3e5500305a690ecf63 */
+"nfcSatodimeNeedsSetup" = "¡Seedkeeper necesita configuración!";
+
+/* loco:66756c6f9f3750d3320bb722 */
+"nfcPinCodeIsNotDefined" = "Código PIN requerido";
+
+/* loco:66756cd230daf9aad70c0a42 */
+"nfcScanBackupCard" = "Acérquese su tarjeta de respaldo al iPhone";
+
+/* loco:66756d4a9aa6a6bf8b043fd3 */
+"nfcBackupSuccess" = "¡Copia de seguridad realizada exitosamente!";
+
+/* loco:66756d7ef9c20c9cfe0cb2a2 */
+"nfcScanBackupCardForImport" = "Acérquese su tarjeta de respaldo al iPhone";
+
+/* loco:66756dc8eec80502df055692 */
+"nfcScanMasterCard" = "Acérquese su Seedkeeper al iPhone";
+
+/* loco:66756dffaa64348f790b2b72 */
+"nfcPinCodeUpdateSuccess" = "Código PIN actualizado exitosamente";
+
+/* loco:66756e0d78c2db2fe70ad632 */
+"nfcPinCodeUpdateFailed" = "Error al actualizar el código PIN";
+
+/* loco:66756e379223c62b48043952 */
+"nfcPinCodeSetSuccess" = "Código PIN configurado exitosamente";
+
+/* loco:66756e460ba5678f43067eb2 */
+"nfcPinCodeSetFailed" = "Error al configurar el código PIN";
+
+/* loco:66756ecd6ffdd7012a0d8022 */
+"nfcSecretAdded" = "¡Secreto importado exitosamente!";
+
+/* loco:66756f8960896ab1db04ea22 */
+"nfcSecretDeleted" = "¡Secreto eliminado!";
+
+/* loco:66756fb2d5e6cb41890cacb2 */
+"nfcXpubFetchSuccess" = "Xpub obtenido exitosamente";
+
+/* loco:6675704fef27f14b8902e855 */
+"backupStartSubtitle" = "Para hacer una copia de seguridad de su Seedkeeper (tarjeta maestra) en otra, primero necesitará emparejar la tarjeta de respaldo. Inicie el proceso de copia de seguridad y siga el asistente.";
+
+/* loco:6675708076ab3e99b7028c93 */
+"backupPairBackupCardSubtitle" = "Por favor, prepare su tarjeta de respaldo de Seedkeeper y haga clic en siguiente para emparejar la tarjeta.";
+
+/* loco:667570ba132bf3768a007633 */
+"backupImportSubtitle" = "Ahora que su tarjeta de respaldo ha sido emparejada, por favor vuelva a escanear su tarjeta Seedkeeper.";
+
+/* loco:66757108132bf3768a007637 */
+"backupExportSubtitle" = "¡Perfecto! \n\nAhora está listo para copiar el contenido de esta tarjeta a su tarjeta de respaldo usando una comunicación cifrada.";
+
+/* loco:6675712cce95f8722e079462 */
+"backupExportBtn" = "Hacer la copia de seguridad";
+
+/* loco:66757154ce95f8722e079464 */
+"backupImportBtn" = "Escanear mi Seedkeeper";
+
+/* loco:667571a6f210396384040484 */
+"congratsBold" = "<b>¡Felicitaciones!</b>";
+
+/* loco:667571c2cca2cd2d25046272 */
+"congratsInfoSubtitle" = "Ha realizado exitosamente una copia de seguridad de su tarjeta Seedkeeper.";
+
+/* loco:667571e51ca7f2881b015902 */
+"backupCongratsViewTitle" = "Copia de seguridad";
+
+/* loco:6675729ce3b975c85003ddf2 */
+"importSecret" = "Importar";
+
+/* loco:667572e89c622947da0687e2 */
+"importMnemonicSecret" = "<b>IMPORTAR</b> una frase mnemotécnica";
+
+/* loco:66757311eab36fdffa074fe2 */
+"importPasswordSecret" = "Importar una contraseña";
+
+/* loco:6675733f9c622947da0687e5 */
+"importMnemonicSecretInfoSubtitle" = "Le permite importar una frase mnemotécnica existente a su Seedkeeper.";
+
+/* loco:6675735010062966fc03b362 */
+"importPasswordSecretInfoSubtitle" = "Le permite importar una contraseña existente a su Seedkeeper.";
+
+/* loco:667573db4ec02200c1092e52 */
+"updatePinCodeDefineNew" = "Actualizar PIN";
+
+/* loco:667573f7a22918e7420c1b02 */
+"updatePinCodeConfirmNew" = "Confirmar nuevo PIN";
+
+/* loco:66757411fde259204702f012 */
+"createPinCodeForBackupCard" = "<b>CREAR</b> un código PIN";
+
+/* loco:66757421eeb4cbb3e502fdf2 */
+"confirmPinCodeForBackupCard" = "Confirmar el código PIN";
+
+/* loco:667574584d8b984d090f2b12 */
+"updatePinCodeDefineNewSubtitle" = "Actualice el código PIN de su tarjeta inteligente Seedkeeper.";
+
+/* loco:66757479a9d6a4433e096122 */
+"updatePinCodeConfirmNewSubtitle" = "Confirme su código PIN de su tarjeta inteligente Seedkeeper.";
+
+/* loco:6675748dcf5d47ed5d0d9732 */
+"createPinCodeForBackupCardSubtitle" = "Cree un código PIN para proteger el acceso a su tarjeta inteligente Seedkeeper.";
+
+/* loco:6675749c95a31a1c5c0087a2 */
+"confirmPinCodeForBackupCardSubtitle" = "Confirme su código PIN para proteger el acceso a su tarjeta inteligente Seedkeeper.";
+
+/* loco:66757584d9bbf041fc0caaa3 */
+"logsNumberOfEntries" = "número de entradas";
+
+/* loco:667575a8b8bc996d9604f8d2 */
+"logsViewTitle" = "Registros";
+
+/* loco:6675761721f75c9e0c00e942 */
+"cardLabel" = "<b>Etiqueta de la tarjeta</b>";
+
+/* loco:66757632fe0d075bda0ec462 */
+"cardVersionTitle" = "<b>Versión de la tarjeta</b>";
+
+/* loco:6675764ad45d9229ab0b32e4 */
+"pinCodeBold" = "<b>Código PIN</b>";
+
+/* loco:6675766de4cca161120c03d3 */
+"showSubcaCert" = "Mostrar certificado sub-CA";
+
+/* loco:6675767dd45d9229ab0b32e6 */
+"hideSubcaCert" = "Ocultar certificado sub-CA";
+
+/* loco:6675769e5c84aff0d00bdc02 */
+"hideDeviceCert" = "Ocultar certificado de la tarjeta";
+
+/* loco:667576a75c84aff0d00bdc04 */
+"showDeviceCert" = "Mostrar certificado de la tarjeta";
+
+/* loco:667576cafe0d075bda0ec464 */
+"authenticationFailedText" = "¡Falló la autenticación de la tarjeta!\n\nImposible autenticar el emisor de esta tarjeta. No fue emitida por Satochip S.R.L.\n\nSi no cargó la tarjeta usted mismo, ¡tenga mucho cuidado!";
+
+/* loco:66757792bd0f785bea0ecc52 */
+"authenticationSuccessText" = "¡Tarjeta autenticada exitosamente!\nEsta tarjeta fue emitida por Satochip S.R.L.\n\nPuede usarla con seguridad.";
+
+"backupViewTitle" = "Copia de seguridad";
+
+"typeOfSecret" = "Tipo de secreto";
+
+"12words" = "12 palabras";
+
+"18words" = "18 palabras";
+
+"24 words" = "24 palabras";
+
+"mnemonicPhrase" = "frase mnemotécnica";
+
+"loginPasswordPhrase" = "contraseña";
+
+"seedkeeperLetsYou" = "Seedkeeper le permite generar, importar y exportar fácilmente una variedad de secretos relacionados con criptomonedas.";
+
+"yourSeedPhraseManager" = "Su gestor de frases semilla";
+
+"yourSeedPhraseManagerSubtitle" = "¡Ya no escriba sus frases semilla en un pedazo de papel! Le ofrecemos una solución de hardware avanzada para almacenarlas correctamente.";
+
+"usingNFC" = "Usando NFC";
+
+"usingNFCSubtitle" = "Para usarlo, coloque la tarjeta encima de su teléfono cuando se le solicite y manténgala en el lector durante toda la operación.";
+
+"moreInfo" = "Más información";
+
