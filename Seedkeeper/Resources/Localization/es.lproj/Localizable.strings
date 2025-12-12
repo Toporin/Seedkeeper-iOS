@@ -112,7 +112,7 @@
 "label" = "Etiqueta";
 
 /* loco:6667159214042f0ad809f327 */
-"mnemonicSize" = "Tamaño de la frase mnemotécnica";
+"mnemonicSize" = "Tamaño de la frase mnemónica";
 
 /* loco:666715bdeabee72199071084 */
 "passphrase" = "Frase de contraseña";
@@ -145,7 +145,7 @@
 "24words" = "24 palabras";
 
 /* loco:6667187ae374f74c83004db2 */
-"selectMnemonicSize" = "Seleccionar tamaño de frase mnemotécnica";
+"selectMnemonicSize" = "Seleccionar tamaño de frase mnemónica";
 
 /* loco:66671891bbad4531970d2dd2 */
 "generate" = "Generar";
@@ -154,13 +154,13 @@
 "import" = "Importar";
 
 /* loco:66671917280916414e06e2f2 */
-"generateMnemonicSecret" = "<b>GENERAR</b> una frase mnemotécnica";
+"generateMnemonicSecret" = "<b>GENERAR</b> una frase mnemónica";
 
 /* loco:6667193a3dce1269c4097b92 */
 "generatePasswordSecret" = "<b>GENERAR</b> una contraseña";
 
 /* loco:6667197b0ab314c3800c6902 */
-"generateMnemonicSecretInfoSubtitle" = "Le permite generar e importar rápidamente una frase mnemotécnica.";
+"generateMnemonicSecretInfoSubtitle" = "Le permite generar e importar rápidamente una frase mnemónica.";
 
 /* loco:666719a75860941826000578 */
 "generatePasswordSecretInfoSubtitle" = "Le permite generar e importar rápidamente una nueva contraseña.";
@@ -295,13 +295,13 @@
 "importSecret" = "Importar";
 
 /* loco:667572e89c622947da0687e2 */
-"importMnemonicSecret" = "<b>IMPORTAR</b> una frase mnemotécnica";
+"importMnemonicSecret" = "<b>IMPORTAR</b> una frase mnemónica";
 
 /* loco:66757311eab36fdffa074fe2 */
 "importPasswordSecret" = "Importar una contraseña";
 
 /* loco:6675733f9c622947da0687e5 */
-"importMnemonicSecretInfoSubtitle" = "Le permite importar una frase mnemotécnica existente a su Seedkeeper.";
+"importMnemonicSecretInfoSubtitle" = "Le permite importar una frase mnemónica existente a su Seedkeeper.";
 
 /* loco:6675735010062966fc03b362 */
 "importPasswordSecretInfoSubtitle" = "Le permite importar una contraseña existente a su Seedkeeper.";
@@ -373,7 +373,7 @@
 
 "24 words" = "24 palabras";
 
-"mnemonicPhrase" = "frase mnemotécnica";
+"mnemonicPhrase" = "frase mnemónica";
 
 "loginPasswordPhrase" = "contraseña";
 
