@@ -1,4 +1,5 @@
 {
+  "originHash" : "402b14cfa09218b0ab74713dcabc163afc3e281ce1a669518dfa7d2ddf2af1f2",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -149,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/GigaBitcoin/secp256k1.swift.git",
       "state" : {
-        "revision" : "9683e8e311c76d8114cd308b697dad2f9fc58fed",
-        "version" : "0.17.0"
+        "revision" : "48fb20fce4ca3aad89180448a127d5bc16f0e44c",
+        "version" : "0.10.0"
       }
     },
     {
@@ -194,8 +195,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Toporin/SwiftTLS.git",
       "state" : {
-        "branch" : "master",
-        "revision" : "b5e05a7afc8088467ff4e819f3d103a96461fe14"
+        "revision" : "b5e05a7afc8088467ff4e819f3d103a96461fe14",
+        "version" : "0.1.0"
       }
     },
     {
@@ -208,5 +209,5 @@
       }
     }
   ],
-  "version" : 2
+  "version" : 3
 }
