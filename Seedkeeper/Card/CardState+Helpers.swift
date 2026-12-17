@@ -20,56 +20,72 @@ extension CardState {
     func cleanShowSecret() {
         currentSecretHeader = nil
         currentSecretObject = nil
-        currentPasswordCardData = nil
-        currentMnemonicCardData = nil
-    }
-    
-    func cleanPayloadToImportOnCard() {
-        passwordPayloadToImportOnCard = nil
-        mnemonicPayloadToImportOnCard = nil
-        
-        mnemonicManualImportPayload = nil
-        passwordManualImportPayload = nil
+        currentSecretPayload = nil
     }
     
     internal func resetState() {
         certificateCode = .unknown
-        authentikeyHex = ""
         isCardDataAvailable = false
         
         masterSecretHeaders = []
     }
     
-    internal func popToBackupFlow() {
-        if homeNavigationPath.count >= 2 {
-            homeNavigationPath.removeLast(2)
-        }
-    }
-    
-    internal func setCardStatus(statusApdu: APDUResponse, completion: @escaping () -> Void){
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            self.cardStatus = try? CardStatus(rapdu: statusApdu)
-            completion()
-        }
-    }
-    
-    internal func fetchCardStatus() async throws -> (APDUResponse, CardType) {
-        var statusApdu: APDUResponse?
+    internal func selectApplet() throws -> (APDUResponse, CardStatus?, CardType) {
+        var selectApdu: APDUResponse?
+        var cardStatus: CardStatus?
         var cardType: CardType?
         
-        (statusApdu, cardType) = try cmdSet.selectApplet(cardType: .anycard)
+        (selectApdu, cardType) = try cmdSet.selectApplet(cardType: .seedkeeper)
+        
+        guard let selectApdu = selectApdu,
+                let cardType = cardType else {
+            throw SatocardError.invalidResponse
+        }
+        
+        // for Seedkeeper v2 and higher, the cardStatus is already provided in select response
+        if selectApdu.data.count >= 7 {
+            cardStatus = CardStatus(rapdu: selectApdu)
+        }
+        
+        return (selectApdu, cardStatus, cardType)
+    }
+    
+    internal func getCardStatus() throws -> CardStatus? {
+        var statusApdu: APDUResponse?
         
         statusApdu = try cmdSet.cardGetStatus()
-        
         guard let apdu = statusApdu else {
             throw SatocardError.invalidResponse
         }
         
-        return (apdu, cardType!)
+        let cardStatus = CardStatus(rapdu: apdu)
+        return cardStatus
     }
     
-    internal func verifyCardAuthenticity(cardType: ScannedCardType) async throws {
+    internal func selectAppletAndGetStatus() throws -> (CardStatus?, CardType) {
+        var selectApdu: APDUResponse?
+        var cardType: CardType?
+        
+        (selectApdu, cardType) = try cmdSet.selectApplet(cardType: .seedkeeper)
+        
+        guard let selectApdu = selectApdu,
+                let cardType = cardType else {
+            throw SatocardError.invalidResponse
+        }
+        
+        // for Seedkeeper v2 and higher, the cardStatus is already provided in select response
+        if selectApdu.data.count >= 7 {
+            let cardStatus = CardStatus(rapdu: selectApdu)
+            return (cardStatus, cardType)
+        }
+        
+        // if cardStatus cannot be recovered from select apdu, send getStatus command
+        let statusApdu = try cmdSet.cardGetStatus()
+        let cardStatus = CardStatus(rapdu: statusApdu)
+        return (cardStatus, cardType)
+    }
+    
+    internal func verifyCardAuthenticity(cardType: ScannedCardType) throws {
         let (certificateCode, certificateDic) = try cmdSet.cardVerifyAuthenticity()
         DispatchQueue.main.async {
             switch cardType {
@@ -81,113 +97,6 @@ extension CardState {
                 self.certificateDicForBackup = certificateDic
             }
         }
-    }
-    
-    internal func fetchAuthentikey(cardType: ScannedCardType) async throws {
-        let (_, _, authentikeyHex) = try cmdSet.cardGetAuthentikey()
-        DispatchQueue.main.async {
-            switch cardType {
-            case .master:
-                self.authentikeyHex = authentikeyHex
-            case .backup:
-                self.authentikeyHexForBackup = authentikeyHex
-            }
-        }
-    }
-    
-    func getCardVersionInt(cardStatus: CardStatus) -> Int {
-        return Int(cardStatus.protocolMajorVersion) * (1<<24) +
-               Int(cardStatus.protocolMinorVersion) * (1<<16) +
-               Int(cardStatus.appletMajorVersion) * (1<<8) +
-               Int(cardStatus.appletMinorVersion)
-    }
-    
-    public func checkEqual<T: Equatable>(_ lhs: T, _ rhs: T, tag: String) throws {
-        // let log = LoggerService.shared
-        if (lhs != rhs){
-            let msg = "CheckEqual failed: got \(lhs) but expected \(rhs) in \(tag)"
-            // log.error(msg, tag: tag)
-            throw SatocardError.testError("[\(tag)] \(msg)")
-        }
-        else {
-            // log.debug("CheckEqual ok for: \(lhs)", tag: tag)
-        }
-    }
-    
-    func parsePasswordCardData(from bytes: [UInt8]) -> PasswordCardData? {
-        var index = 0
-
-        // PASSWORD
-        let passwordSize = Int(bytes[index])
-        index += 1
-        guard index + passwordSize <= bytes.count else {
-            print("Invalid password size")
-            return nil
-        }
-        let passwordBytes = Array(bytes[index..<(index + passwordSize)])
-        index += passwordSize
-        guard let password = String(bytes: passwordBytes, encoding: .utf8) else {
-            print("Failed to convert password bytes to string")
-            return nil
-        }
-
-        // LOGIN
-        var login: String? = nil
-        if index < bytes.count {
-            let loginSize = Int(bytes[index])
-            index += 1
-            if loginSize > 0 && index + loginSize <= bytes.count {
-                let loginBytes = Array(bytes[index..<(index + loginSize)])
-                index += loginSize
-                login = String(bytes: loginBytes, encoding: .utf8)
-            }
-        }
-        
-        // URL
-        var url: String? = nil
-        if index < bytes.count {
-            let urlSize = Int(bytes[index])
-            index += 1
-            if urlSize > 0 && index + urlSize <= bytes.count {
-                let urlBytes = Array(bytes[index..<(index + urlSize)])
-                index += urlSize
-                url = String(bytes: urlBytes, encoding: .utf8)
-            }
-        }
-
-        return PasswordCardData(password: password, login: login ?? "n/a", url: url ?? "n/a")
-    }
-
-    func parseMnemonicCardData(from bytes: [UInt8]) -> MnemonicCardData? {
-        var index = 0
-
-        // Extract mnemonic size and mnemonic
-        let mnemonicSize = Int(bytes[index])
-        index += 1
-        guard index + mnemonicSize <= bytes.count else {
-            print("Invalid mnemonic size")
-            return nil
-        }
-        let mnemonicBytes = Array(bytes[index..<(index + mnemonicSize)])
-        index += mnemonicSize
-        guard let mnemonic = String(bytes: mnemonicBytes, encoding: .utf8) else {
-            print("Failed to convert mnemonic bytes to string")
-            return nil
-        }
-
-        // Extract passphrase size and passphrase if available
-        var passphrase: String? = nil
-        if index < bytes.count {
-            let passphraseSize = Int(bytes[index])
-            index += 1
-            if passphraseSize > 0 && index + passphraseSize <= bytes.count {
-                let passphraseBytes = Array(bytes[index..<(index + passphraseSize)])
-                index += passphraseSize
-                passphrase = String(bytes: passphraseBytes, encoding: .utf8)
-            }
-        }
-
-        return MnemonicCardData(mnemonic: mnemonic, passphrase: passphrase)
     }
     
     func getReasonFromPkiReturnCode(pkiReturnCode: PkiReturnCode) -> String {
@@ -202,4 +111,34 @@ extension CardState {
             return "Reason: \(pkiReturnCode)"
         }
     }
+    
+    internal func fetchAuthentikey(cardType: ScannedCardType) throws {
+        let (_, authentikeyBytes, _) = try cmdSet.cardGetAuthentikey()
+        DispatchQueue.main.async {
+            switch cardType {
+            case .master:
+                self.authentikeyBytes = authentikeyBytes
+            case .backup:
+                self.authentikeyBytesForBackup = authentikeyBytes
+            }
+        }
+    }
+    
+    func getCardVersionInt(cardStatus: CardStatus) -> Int {
+        return Int(cardStatus.protocolMajorVersion) * (1<<24) +
+               Int(cardStatus.protocolMinorVersion) * (1<<16) +
+               Int(cardStatus.appletMajorVersion) * (1<<8) +
+               Int(cardStatus.appletMinorVersion)
+    }
+    
+    public func checkEqual<T: Equatable>(_ lhs: T, _ rhs: T, tag: String) throws {
+        if (lhs != rhs){
+            let msg = "CheckEqual failed: got \(lhs) but expected \(rhs) in \(tag)"
+            throw SatocardError.testError("[\(tag)] \(msg)")
+        }
+//        else {
+//            log.debug("CheckEqual ok for: \(lhs)", tag: tag)
+//        }
+    }
+
 }

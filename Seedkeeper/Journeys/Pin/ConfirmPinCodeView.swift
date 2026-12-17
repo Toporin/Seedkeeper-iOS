@@ -15,7 +15,13 @@ struct ConfirmPinCodeView: View {
     @Binding var homeNavigationPath: NavigationPath
     @State private var pinCodeConfirmation: String = ""
     @State private var shouldShowPinCodeError: Bool = false
+    @FocusState private var focusedField: FocusedField?
+    
     var pinCodeNavigationData: PinCodeNavigationData
+    
+    var isContinueBtnEnabled: Bool {
+        return !pinCodeConfirmation.isEmpty
+    }
         
     var body: some View {
         ZStack {
@@ -35,6 +41,7 @@ struct ConfirmPinCodeView: View {
                 Spacer().frame(height: 24)
                 
                 SecureTextInput(placeholder: String(localized: "placeholder.confirmPinCode"), text: $pinCodeConfirmation)
+                    .focused($focusedField, equals: .pinField)
                 
                 if shouldShowPinCodeError {
                     Text(String(localized: "pinCodeDoesNotMatch"))
@@ -44,14 +51,14 @@ struct ConfirmPinCodeView: View {
                 
                 Spacer()
                 
-                SKButton(text: String(localized: "confirm"), style: .regular, horizontalPadding: 66, action: {
+                SKButton(text: String(localized: "confirm"), style: .regular, horizontalPadding: 66, isEnabled: isContinueBtnEnabled, action: {
+                    print("DEBUG in ConfirmPinCodeView")
                     guard let pinCodeToValidate = self.pinCodeNavigationData.pinCode, Validator.isPinValid(pin: pinCodeConfirmation) && pinCodeConfirmation == pinCodeToValidate else {
                         shouldShowPinCodeError = true
                         return
                     }
                     
                     if pinCodeConfirmation == pinCodeToValidate {
-                        print("Pin codes matches: \(pinCodeConfirmation) == \(pinCodeToValidate)")
                         cardState.pinCodeToSetup = pinCodeConfirmation
                         if pinCodeNavigationData.mode == .confirmPinCode {
                             cardState.requestInitPinOnCard()
@@ -62,12 +69,13 @@ struct ConfirmPinCodeView: View {
                         }
                         
                     } else {
-                        print("Pin code does not match")
+                        cardState.logger.error("Pin code does not match", tag: "ConfirmPinCodeView")
                     }
                 })
                 
                 Spacer().frame(height: 16)
             }
+            .onAppear {focusedField = .pinField}// set focus on PIN field automatically
             .onChange(of: pinCodeConfirmation) { _ in
                 shouldShowPinCodeError = false
             }

@@ -27,7 +27,7 @@ struct OnboardingContainerView: View {
     // MARK: - Literals
     let onboardingPages: [OnboardingViewType] = [.welcome, .info, .nfc]
     var numberOfPages: Int { onboardingPages.count }
-    let startButtonTitle = String(localized: "start")
+    let startButtonTitle = String(localized: "onBoardingStartBtn")
 
     func goToNextPage() {
         if currentPageIndex < numberOfPages - 1 {
@@ -46,7 +46,7 @@ struct OnboardingContainerView: View {
     
     func completeOnboarding() {
         UserDefaults.standard.set(false, forKey: Constants.Keys.firstTimeUse)
-        print("firstTimeUse : \(UserDefaults.standard.bool(forKey: Constants.Keys.firstTimeUse))")
+        cardState.logger.info("firstTimeUse : \(UserDefaults.standard.bool(forKey: Constants.Keys.firstTimeUse))", tag: "completeOnboarding")
         cardState.homeNavigationPath = .init()
     }
     

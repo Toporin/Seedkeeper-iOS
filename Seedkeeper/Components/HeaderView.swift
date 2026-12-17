@@ -12,6 +12,8 @@ struct HeaderView: View {
     // MARK: - Properties
     @EnvironmentObject var cardState: CardState
     @Binding var homeNavigationPath: NavigationPath
+    @Binding var showCardNeedsToBeScannedAlert: Bool
+    
     // MARK: - Literals
     let viewTitle: String = "Seedkeeper"
     
@@ -21,6 +23,13 @@ struct HeaderView: View {
             // Logo with authenticity status
             SatoStatusView()
                 .padding(.leading, 22)
+                .onTapGesture(count: 1){
+                    if let _ = cardState.masterCardStatus {
+                        homeNavigationPath.append(NavigationRoutes.authenticity)
+                    } else {
+                        showCardNeedsToBeScannedAlert = true
+                    }
+                }
             
             Spacer()
             
@@ -29,9 +38,11 @@ struct HeaderView: View {
             
             Spacer()
             
-            if let _ = cardState.cardStatus {
+            if let _ = cardState.masterCardStatus {
                 Button(action: {
-                    cardState.scan()
+                    cardState.pinForMasterCard = nil
+                    cardState.lastTimeForMasterCardPin = nil
+                    homeNavigationPath.append(NavigationRoutes.pinCode(.rescanCard))
                 }) {
                     Image("ic_refresh_dark")
                         .resizable()
