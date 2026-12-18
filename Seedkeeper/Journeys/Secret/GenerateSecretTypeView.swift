@@ -11,8 +11,6 @@ import SwiftUI
 struct GenerateSecretTypeView: View {
     // MARK: - Properties
     @Binding var homeNavigationPath: NavigationPath
-    @State private var showPickerSheet = false
-    @State var phraseTypeOptions = PickerOptions(placeHolder: String(localized: "typeOfSecret"), items: GeneratorMode.self)
     var secretCreationMode: SecretCreationMode
     
     var body: some View {
@@ -22,39 +20,84 @@ struct GenerateSecretTypeView: View {
                 .edgesIgnoringSafeArea(.all)
             
             VStack {
-                Spacer().frame(height: 60)
+                Spacer()
+                    .frame(height: 60)
                 
-                SatoText(text: "generateSecret", style: .SKStrongBodyDark)
+                SatoText(text: secretCreationMode == .generate ? "generateSecretInfoSubtitle" : "importASecretSubtitle", style: .SKStrongBodyDark)
                 
-                Spacer().frame(height: 16)
-                
-                SatoText(text: "generateSecretInfoSubtitle", style: .SKStrongBodyDark)
-                
-                Spacer().frame(height: 16)
-                
-                SelectableCardInfoBox(mode: .dropdown(self.phraseTypeOptions), backgroundColor: Colors.purpleBtn, height: 33, backgroundColorOpacity: 0.5) { options in
-                    showPickerSheet = true
-                }
-
                 Spacer()
                 
-                Button(action: {
-                    homeNavigationPath.removeLast()
-                }) {
-                    SatoText(text: "back", style: .SKMenuItemTitle)
+                // Use buttons
+                MenuButton(
+                    title: String(localized: "password"),
+                    iconName: "ic_3DotsUnderlined",
+                    iconWidth: 50,
+                    iconHeight: 50,
+                    backgroundColor: Colors.purpleBtn, // alternate color between purpleBtn & lightMenuButton
+                    action: {
+                        homeNavigationPath.append(NavigationRoutes.generateGenerator(GeneratorModeNavData(generatorMode: .password, secretCreationMode: secretCreationMode)))
+                    },
+                    forcedHeight: 100,
+                    subTitle: String(localized: "passwordDescription")
+                )
+                
+                Spacer()
+                    .frame(height: 24)
+                
+                MenuButton(
+                    title: String(localized: "mnemonic"),
+                    iconName: "ic_leaf",
+                    iconWidth: 50,
+                    iconHeight: 50,
+                    backgroundColor: Colors.lightMenuButton, // alternate color between purpleBtn & lightMenuButton
+                    action: {
+                        homeNavigationPath.append(NavigationRoutes.generateGenerator(GeneratorModeNavData(generatorMode: .mnemonic, secretCreationMode: secretCreationMode)))
+                    },
+                    forcedHeight: 100,
+                    subTitle: String(localized: "mnemonicDescription")
+                )
+                
+                Spacer()
+                    .frame(height: 24)
+                
+                if (secretCreationMode == SecretCreationMode.manualImport){
+                    MenuButton(
+                        title: String(localized: "descriptor"),
+                        iconName: "ic_descriptor_svg",
+                        iconWidth: 50,
+                        iconHeight: 50,
+                        backgroundColor: Colors.purpleBtn, // alternate color between purpleBtn & lightMenuButton
+                        action: {
+                            homeNavigationPath.append(NavigationRoutes.generateGenerator(GeneratorModeNavData(generatorMode: .descriptor, secretCreationMode: secretCreationMode)))
+                        },
+                        forcedHeight: 100,
+                        subTitle: String(localized: "descriptorDescription")
+                    )
+                    
+                    Spacer()
+                        .frame(height: 24)
                 }
                 
-                Spacer().frame(height: 16)
+                if (secretCreationMode == SecretCreationMode.manualImport){
+                    MenuButton(
+                        title: String(localized: "data"),
+                        iconName: "ic_data_svg",
+                        iconWidth: 50,
+                        iconHeight: 50,
+                        backgroundColor: Colors.lightMenuButton, // alternate color between purpleBtn & lightMenuButton
+                        action: {
+                            homeNavigationPath.append(NavigationRoutes.generateGenerator(GeneratorModeNavData(generatorMode: .data, secretCreationMode: secretCreationMode)))
+                        },
+                        forcedHeight: 100,
+                        subTitle: String(localized: "dataDescription")
+                    )
+                    
+                    Spacer()
+                        .frame(height: 24)
+                }
                 
-                SKButton(text: String(localized: "next"), style: .regular, horizontalPadding: 66, action: {
-                    guard phraseTypeOptions.isItemSelected, let selectedOption = phraseTypeOptions.selectedOption else {
-                        return
-                    }
-
-                    homeNavigationPath.append(NavigationRoutes.generateGenerator(GeneratorModeNavData(generatorMode: selectedOption, secretCreationMode: secretCreationMode)))
-                })
+                Spacer()
                 
-                Spacer().frame(height: 16)
             }
             .padding([.leading, .trailing], Dimensions.lateralPadding)
         }
@@ -69,9 +112,6 @@ struct GenerateSecretTypeView: View {
             ToolbarItem(placement: .principal) {
                 SatoText(text: secretCreationMode == .manualImport ? "importSecret" : "generateSecret", style: .lightTitleDark)
             }
-        }
-        .sheet(isPresented: $showPickerSheet) {
-            OptionSelectorView(pickerOptions: $phraseTypeOptions)
         }
     }
 }

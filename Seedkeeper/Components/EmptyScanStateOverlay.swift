@@ -21,19 +21,21 @@ struct EmptyScanStateOverlay: View {
                 
                 ScanButton {
                     Task {
-                        cardState.scan()
+                        // get pin first then scan card later
+                        homeNavigationPath.append(NavigationRoutes.pinCode(.rescanCard))
                     }
                 }
                 
                 Spacer()
                 
                 Button(action: {
-                    if let weblinkUrl = URL(string: "https://satochip.io/product/seedkeeper/") {
-                        UIApplication.shared.open(weblinkUrl)
+                    if let url = SatochipURL.urlNoCardYet.url {
+                        UIApplication.shared.open(url)
                     }
                 }) {
                     HStack {
                         Text(String(localized: "noSeedKeeperYet"))
+                            .multilineTextAlignment(.leading)
                         Image(systemName: "cart")
                             .resizable()
                             .scaledToFit()

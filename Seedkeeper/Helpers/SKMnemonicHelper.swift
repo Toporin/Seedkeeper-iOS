@@ -6,9 +6,10 @@
 //
 
 import Foundation
+import UIKit
 
 struct SKMnemonicEnglish {
-    static let words: [String] = [
+    static let wordList: [String] = [
         "abandon",
         "ability",
         "able",
@@ -2058,4 +2059,82 @@ struct SKMnemonicEnglish {
         "zone",
         "zoo"
     ]
+    
+    /*
+     CS = ENT / 32
+     MS = (ENT + CS) / 11
+
+     |  ENT  | CS | ENT+CS |  MS  |
+     +-------+----+--------+------+
+     |  128  |  4 |   132  |  12  |
+     |  160  |  5 |   165  |  15  |
+     |  192  |  6 |   198  |  18  |
+     |  224  |  7 |   231  |  21  |
+     |  256  |  8 |   264  |  24  |
+     */
+    
+    func getChecksumSizeFromWordsCount(of wordsCount: Int) -> Int {
+        switch wordsCount {
+        case 12:
+            return 4
+        case 18:
+            return 6
+        case 24:
+            return 8
+        default:
+            return 0
+        }
+    }
+    
+    func getStandardSeedQRString(from seed: String) -> String {
+        let words = seed.split(separator: " ")
+        
+        var entropyString = ""
+        for word in words {
+            let index = SKMnemonicEnglish.wordList.firstIndex(of: String(word))
+            let indexString = String(index!, radix: 10)
+            let paddedString =  "".padding(toLength: (4-indexString.count), withPad: "0", startingAt: 0) + indexString
+            entropyString += paddedString
+            //print("***\(word) \(index!) \(paddedString)***")
+        }
+        return entropyString
+    }
+    
+    // TODO: check implementation!
+    func getCompactSeedQRBitStream(from seed: String) -> String {
+        let words = seed.split(separator: " ")
+        
+        var bitStream = ""
+        for word in words {
+            let index = SKMnemonicEnglish.wordList.firstIndex(of: String(word))
+            let binary = String(index!, radix: 2)
+//            print("*** binary *** : \(binary)")
+            let padded = String(String(binary.reversed()).padding(toLength: 11, withPad: "0", startingAt: 0).reversed())
+            bitStream += padded
+//            print("***\(word) \(index!) \(padded)***")
+        }
+        
+        let checksumSize = getChecksumSizeFromWordsCount(of: words.count)
+        let bitStreamWithoutChecksum = bitStream.prefix(bitStream.count - checksumSize)
+        
+        return String(bitStreamWithoutChecksum)
+        // return bitStream
+    }
+    
+    func convertBitStreamToByteArray(from bitStream: String) -> [UInt8] {
+        var bytes = [UInt8]()
+        var byte = ""
+        for (index, bit) in bitStream.enumerated() {
+            byte += String(bit)
+            if index % 8 == 7 {
+                bytes.append(UInt8(byte, radix: 2)!)
+                byte = ""
+            }
+        }
+        
+        return bytes
+    }
+    
 }
+
+

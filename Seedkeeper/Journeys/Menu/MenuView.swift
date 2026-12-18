@@ -9,13 +9,15 @@ import Foundation
 import SwiftUI
 
 enum SatochipURL: String {
-    case howToUse = "https://satochip.io/setup-use-satodime-on-mobile/"
-    case terms = "https://satochip.io/terms-of-service/"
-    case privacy = "https://satochip.io/privacy-policy/"
-    case products = "https://satochip.io/shop/"
+    case urlNoCardYet
+    case urlHowToUse
+    case urlTerms
+    case urlPrivacy
+    case urlProducts
 
     var url: URL? {
-        return URL(string: self.rawValue)
+//        return URL(string: self.rawValue)
+        return URL(string: NSLocalizedString(self.rawValue, comment: ""))
     }
 }
 
@@ -23,11 +25,21 @@ struct MenuView: View {
     // MARK: - Properties
     @EnvironmentObject var cardState: CardState
     @Binding var homeNavigationPath: NavigationPath
+    @State var showCardNeedsToBeScannedAlert: Bool = false
+    
+    // MARK: - Alerts
+    let cardNeedToBeScannedAlert = SatoAlert(
+        title: "cardNeedToBeScannedTitle",
+        message: "cardNeedToBeScannedMessage",
+        buttonTitle: "",
+        buttonAction: {},
+        isMoreInfoBtnVisible: false
+    )
     
     // MARK: - Helpers
     func openURL(_ satochipURL: SatochipURL) {
         guard let url = satochipURL.url else {
-            print("Invalid URL")
+            cardState.logger.error("Invalid URL", tag: "openURL")
             return
         }
         UIApplication.shared.open(url)
@@ -60,8 +72,10 @@ struct MenuView: View {
                             iconWidth: 34, iconHeight: 34,
                             backgroundColor: Colors.darkMenuButton,
                             action: {
-                                if let _ = cardState.cardStatus {
+                                if let _ = cardState.masterCardStatus {
                                     self.homeNavigationPath.append(NavigationRoutes.cardInfo)
+                                } else {
+                                    self.showCardNeedsToBeScannedAlert = true
                                 }
                             },
                             forcedHeight: 90
@@ -87,8 +101,10 @@ struct MenuView: View {
                             iconHeight: 34,
                             backgroundColor: Colors.lightMenuButton,
                             action: {
-                                if let _ = cardState.cardStatus {
+                                if let _ = cardState.masterCardStatus {
                                     self.homeNavigationPath.append(NavigationRoutes.backup)
+                                } else {
+                                    self.showCardNeedsToBeScannedAlert = true
                                 }
                             },
                             forcedHeight: 108
@@ -125,7 +141,7 @@ struct MenuView: View {
                             iconWidth: 34, iconHeight: 34,
                             backgroundColor: Colors.lightMenuButton,
                             action: {
-                                
+                                self.openURL(.urlHowToUse)
                             },
                             forcedHeight: 58
                         )
@@ -144,7 +160,7 @@ struct MenuView: View {
                         text: String(localized: "termsOfService"),
                         backgroundColor: Colors.darkMenuButton,
                         action: {
-                            self.openURL(.terms)
+                            self.openURL(.urlTerms)
                         }
                     )
                     
@@ -152,7 +168,7 @@ struct MenuView: View {
                         text: String(localized: "privacyPolicy"),
                         backgroundColor: Colors.darkMenuButton,
                         action: {
-                            self.openURL(.privacy)
+                            self.openURL(.urlPrivacy)
                         }
                     )
                 }
@@ -167,7 +183,7 @@ struct MenuView: View {
                 Spacer()
                 
                 ProductButton {
-                    self.openURL(.products)
+                    self.openURL(.urlProducts)
                 }
                 .frame(maxWidth: .infinity)
                 .padding([.horizontal], 10)
@@ -177,6 +193,21 @@ struct MenuView: View {
                 
             }
         }
+        .overlay(
+            Group {
+                if showCardNeedsToBeScannedAlert {
+                    ZStack {
+                        Color.black.opacity(0.4)
+                            .ignoresSafeArea()
+                            .onTapGesture {
+                                showCardNeedsToBeScannedAlert = false
+                            }
+                        
+                        SatoAlertView(isPresented: $showCardNeedsToBeScannedAlert, alert: cardNeedToBeScannedAlert)
+                            .padding([.leading, .trailing], 24)
+                    }
+                }
+            })
         .navigationBarBackButtonHidden(true)
         .navigationBarItems(leading: Button(action: {
             homeNavigationPath.removeLast()
@@ -246,9 +277,11 @@ struct MenuButton: View {
                                     .foregroundColor(.white)
                                     .font(.subheadline)
                                     .lineLimit(2)
+                                    .multilineTextAlignment(.leading)
                                     .padding([.leading, .trailing])
                             }
                             Spacer()
+                            
                             Image(iconName)
                                 .resizable()
                                 .renderingMode(.template)

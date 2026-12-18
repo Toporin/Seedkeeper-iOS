@@ -13,9 +13,13 @@ struct PinCodeView: View {
     @EnvironmentObject var cardState: CardState
     @Binding var homeNavigationPath: NavigationPath
     @State private var pinCode: String = ""
+    @FocusState private var focusedField: FocusedField?
     
     var actionAfterPin: ActionAfterPin
-        
+    var isContinueBtnEnabled: Bool {
+        return !pinCode.isEmpty
+    }
+     
     var body: some View {
         ZStack {
             Image("bg_glow")
@@ -33,19 +37,25 @@ struct PinCodeView: View {
                 
                 Spacer().frame(height: 24)
                 
-                SecureTextInput(placeholder: String(localized: "placeholder.pinCode"), text: $pinCode)
+                SecureTextInput(placeholder: String(localized: "placeholder.enterPinCode"), text: $pinCode)
+                    .focused($focusedField, equals: .pinField)
                 
                 Spacer()
                 
-                SKButton(text: String(localized: "confirm"), style: .regular, horizontalPadding: 66, action: {
-                    print("Pin code: \(pinCode)")
+                SKButton(text: String(localized: "confirm"), style: .regular, horizontalPadding: 66, isEnabled: isContinueBtnEnabled, action: {
                     switch actionAfterPin {
                     case .rescanCard:
                         cardState.pinForMasterCard = pinCode
-                        homeNavigationPath = .init()
-                        cardState.scan()
+                        cardState.isCardDataAvailable = false
+                        cardState.scan(for: .master)
                     case .continueBackupFlow:
                         cardState.pinForBackupCard = pinCode
+                        cardState.scan(for: .backup)
+                    case .editPinCode:
+                        cardState.pinForMasterCard = pinCode
+                        homeNavigationPath.append(NavigationRoutes.editPinCode)
+                    case .dismiss:
+                        cardState.pinForMasterCard = pinCode
                         homeNavigationPath.removeLast()
                     }
                 })
@@ -53,6 +63,7 @@ struct PinCodeView: View {
                 Spacer().frame(height: 16)
             }
             .padding([.leading, .trailing], 32)
+            .onAppear {focusedField = .pinField}// set focus on PIN field automatically
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

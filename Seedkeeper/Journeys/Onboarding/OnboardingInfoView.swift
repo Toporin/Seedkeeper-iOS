@@ -1,6 +1,6 @@
 //
 //  OnboardingInfoView.swift
-//  Satodime
+//  Seedkeeper
 //
 //  Created by Lionel Delvaux on 25/09/2023.
 //
@@ -37,11 +37,7 @@ struct OnboardingInfoView: View {
             .padding([.leading, .trailing], Dimensions.defaultSideMargin)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }.background {
-            Image("bg_glow")
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .ignoresSafeArea()
+            Color.clear
         }
     }
 }

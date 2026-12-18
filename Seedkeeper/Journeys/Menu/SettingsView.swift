@@ -17,7 +17,6 @@ struct SettingsView: View {
     @Binding var homeNavigationPath: NavigationPath
     
     @State var starterIntroIsOn: Bool = false
-    @State var expertModeIsOn: Bool = false
     @State var debugModeIsOn: Bool = false
 
     // MARK: - Literals
@@ -43,6 +42,7 @@ struct SettingsView: View {
                     Spacer()
                         .frame(height: SettingsView.dimensions.verticalGroupSeparator)
                     
+                    // Show onboarding screen setting
                     SatoText(text: "settings.showIntroduction", style: .SKMenuItemTitle)
                     Spacer()
                         .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
@@ -60,22 +60,7 @@ struct SettingsView: View {
                     Spacer()
                         .frame(height: SettingsView.dimensions.verticalGroupSeparator)
                     
-                    SatoText(text: "settings.expertMode", style: .SKMenuItemTitle)
-                    Spacer()
-                        .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
-                    SatoText(text: "settings.expertModeSubtitle", style: .SKMenuItemSubtitle)
-                    Spacer()
-                        .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
-                    SettingsToggle(title: "settings.expertMode",
-                                   backgroundColor: Colors.lightMenuButton,
-                                   isOn: $expertModeIsOn,
-                                   onToggle: { newValue in
-                        
-                    })
-                    
-                    Spacer()
-                        .frame(height: SettingsView.dimensions.verticalGroupSeparator)
-                    
+                    // Debug mode settings
                     SatoText(text: "settings.debugMode", style: .SKMenuItemTitle)
                     Spacer()
                         .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
@@ -86,17 +71,44 @@ struct SettingsView: View {
                                    backgroundColor: Colors.lightMenuButton,
                                    isOn: $debugModeIsOn,
                                    onToggle: { newValue in
-                        
+
                     })
                     
                     Spacer()
                         .frame(height: SettingsView.dimensions.verticalGroupSeparator)
                     
+                    // Show app logs
                     SKButton(text: showLogsButtonTitle, style: .inform) {
                         homeNavigationPath.append(NavigationRoutes.logs)
                     }
                     
                     Spacer()
+                    
+                    Rectangle()
+                        .frame(width: .infinity, height: 2)
+                        .foregroundColor(Colors.separator)
+                        .padding([.leading, .trailing], 31)
+    
+                    Spacer()
+                    
+                    // WARNING: CARD RESET TO FACTORY
+                    SatoText(text: "cardResetToFactory", style: .SKMenuItemTitle)
+                    Spacer()
+                        .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
+                    SatoText(text: "cardResetToFactorySubtitle", style: .SKMenuItemSubtitle)
+                    Spacer()
+                        .frame(height: SettingsView.dimensions.verticalInsideGroupSeparator)
+                    SatoText(text: "cardResetToFactoryWarning", style: .danger)
+                    CardInfoBoxWithIcon(
+                        text: "warningFactoryResetButton",
+                        backgroundColor: Colors.ledRed,
+                        iconName: "exclamationmark.triangle")
+                    {
+                        self.homeNavigationPath.append(NavigationRoutes.factoryReset)
+                    }
+                    
+                    Spacer()
+                    
                 }
                 .padding([.leading, .trailing], 20)
             }
