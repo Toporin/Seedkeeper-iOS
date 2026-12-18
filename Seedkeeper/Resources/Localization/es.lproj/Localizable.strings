@@ -31,7 +31,7 @@
 "privacyPolicy" = "Política de privacidad";
 
 /* loco:662670cab057cfa24604bb44 */
-"allOurProducts" = "Todos nuestros \\nproductos";
+"allOurProducts" = "Todos nuestros \nproductos";
 
 /* loco:662670fa8d86e4a83108ed02 */
 "settings.showIntroduction" = "Mostrar las pantallas de introducción";
@@ -89,12 +89,6 @@
 
 /* loco:662672e6370954e54b02acb2 */
 "pinCodeDoesNotMatch" = "Los códigos PIN no coinciden. Por favor, intente nuevamente.";
-
-/* loco:6633c25440e4c9cb1607be22 */
-"unlockWithFaceIdSubtitle" = "¿Desea permitir que Seedkeeper se desbloquee usando Face ID?";
-
-/* loco:6633c2774b2295877f02b712 */
-"unlockWithFaceIdTitle" = "Desbloquear con Face ID";
 
 /* loco:6633c6ee975a61bb9e020d42 */
 "notNow" = "Ahora no";
@@ -210,9 +204,6 @@
 /* loco:66671e067b002ec314054163 */
 "importASecretSubtitle" = "Le permite importar un secreto existente a su Seedkeeper.";
 
-/* loco:66671e34c2e340f7660b4de4 */
-"howToUseSeedkeeper" = "Cómo usar Seedkeeper";
-
 /* loco:66671e4b86fe4c5b9504d842 */
 "addSecretViewTitle" = "Agregar secreto";
 
@@ -224,9 +215,6 @@
 
 /* loco:66756c081ed3869f280e62e4 */
 "nfcBackupCardPairedSuccess" = "¡Tarjeta de respaldo emparejada exitosamente!";
-
-/* loco:66756c3e5500305a690ecf63 */
-"nfcSatodimeNeedsSetup" = "¡Seedkeeper necesita configuración!";
 
 /* loco:66756c6f9f3750d3320bb722 */
 "nfcPinCodeIsNotDefined" = "Código PIN requerido";
@@ -389,3 +377,113 @@
 
 "moreInfo" = "Más información";
 
+/* Translations added for strings introduced after the June 2024 export */
+
+"regenerate" = "Regenerar";
+"helpMsgToGenerateSecret" = "Haga clic en 'Generar' para generar un valor aleatorio";
+"nfcLabelSetSuccess" = "Etiqueta actualizada exitosamente";
+"cardAuthenticity" = "Autenticidad de la tarjeta";
+"thisCardIsGenuine" = "Esta tarjeta es auténtica";
+"thisCardIsNotGenuine" = "Esta tarjeta no es auténtica";
+"cardNeedToBeScannedTitle" = "Ninguna tarjeta escaneada";
+"cardNeedToBeScannedMessage" = "Debe escanear una tarjeta para mostrar su información.";
+"close" = "Cerrar";
+"placeholder.yourSecret" = "Su secreto";
+"placeholder.descriptor" = "Descriptor de billetera (opcional)";
+"start" = "Iniciar";
+"backupInitiateExportSubtitle" = "Por favor, prepare su tarjeta de respaldo de Seedkeeper y haga clic en siguiente para copiar su respaldo.";
+"welcome" = "Bienvenido";
+"tutorialBtn" = "Ver el video tutorial";
+"url.tutorial" = "https://www.youtube.com/watch?v=-H7z7_RuDJw";
+"onBoardingStartBtn" = "Comenzar";
+"nfcSecretFetched" = "Secreto recuperado";
+"nfcWrongPinWithTriesLeft" = "Código PIN incorrecto, intentos restantes: ";
+"nfcWrongPin" = "Código PIN incorrecto";
+"nfcWrongPinBlocked" = "¡Demasiados PIN incorrectos! La tarjeta está bloqueada.";
+"nfcNoMemoryLeft" = "¡No hay memoria disponible en la tarjeta!";
+"nfcFailedToConnect" = "¡No se pudo conectar con la tarjeta!";
+"allTypes" = "Todos los tipos";
+"fingerprint" = "Huella digital";
+"search" = "Buscar";
+"memorablePassword" = "Fácil de leer";
+"passwordLength" = "Longitud de la contraseña";
+"nfcCardNeedsSetup" = "¡Seedkeeper necesita configuración!";
+"nfcAuthentikeyError" = "La AuthentiKey no coincide, ¿está escaneando la tarjeta correcta?";
+"nfcDeleteSecret" = "¡ADVERTENCIA! Escanear la tarjeta BORRARÁ el secreto: ";
+"cardAuthentikeyTitle" = "Authentikey";
+"export" = "Revelar";
+"updatePinButton" = "Cambiar el código PIN";
+"numberSecrets" = "Número de secretos:";
+"availableMemory" = "Memoria disponible:";
+"totalMemory" = "Memoria total:";
+"seedkeeperStatus" = "Estado de Seedkeeper";
+"editLabelTitle" = "Editar la etiqueta de la tarjeta";
+"editLabelButton" = "Editar etiqueta";
+"password" = "Contraseña";
+"mnemonic" = "Frase mnemónica";
+"descriptor" = "Descriptor";
+"data" = "Datos";
+"passwordDescription" = "Una contraseña segura con campos opcionales";
+"mnemonicDescription" = "Una frase semilla compatible con BIP39";
+"descriptorDescription" = "Texto libre para proporcionar información del descriptor de billetera";
+"dataDescription" = "Texto libre para almacenar de forma segura cualquier dato";
+"nfcSecretTooLong" = "¡Importación fallida, el secreto es demasiado largo!";
+"importDataSecretInfoSubtitle" = "Le permite importar datos a su Seedkeeper.";
+"importDescriptorSecretInfoSubtitle" = "Le permite importar un descriptor de billetera existente a su Seedkeeper.";
+"secretResetWarningText" = "Está a punto de eliminar un secreto. \n**¡Este proceso es irreversible!** ";
+"helpMsgToExportSecret" = "Haga clic en 'Revelar' para mostrar los datos del secreto";
+"plaintextExportNotAllowed" = "¡La política de este secreto no permite exportarlo en texto plano!";
+"cardResetToFactory" = "Restablecimiento de fábrica";
+"cardResetToFactorySubtitle" = "Reinicie su tarjeta a su estado de fábrica";
+"cardResetToFactoryWarning" = "Advertencia: ¡esto borrará todos los secretos!";
+"warningFactoryResetButton" = "Restablecer mi tarjeta de fábrica";
+"factoryResetResultViewTitle" = "Restablecimiento de fábrica";
+"resetResultSuccessBold" = "¡Restablecimiento de fábrica exitoso!";
+"resetResultFailedBold" = "¡Restablecimiento de fábrica cancelado!";
+"resetResultSentBold" = "Comando de restablecimiento enviado";
+"factoryResesetSendCommand" = "Enviar comando de restablecimiento";
+"factoryResetTitle" = "Restablecimiento de fábrica";
+"factoryReset" = "Restablecer su tarjeta a la configuración de fábrica";
+"factoryResetSubtitle" = "Advertencia: ¡esto borrará todos los datos de la tarjeta, incluidos todos los secretos!";
+"nfcScanCardForReset" = "Acerque su tarjeta al iPhone para el restablecimiento de fábrica";
+"factoryResetWarningText" = "Está a punto de restablecer su tarjeta a la configuración de fábrica. \n**¡Todos los datos, incluidos los secretos, serán borrados!** \nEste proceso es irreversible. ";
+"factoryResetConfirmationText" = "Marque esta casilla para continuar";
+"stepsRemaining" = "Pasos restantes: ";
+"cancel" = "Cancelar";
+"cardLogsTitle" = "Registros de la tarjeta";
+"cardLogsButton" = "Mostrar los registros de la tarjeta";
+"nfcLogsFetchedSuccessful" = "Registros de la tarjeta recuperados exitosamente";
+"cardLogsViewTitle" = "Registros de la tarjeta";
+"labelEmpty" = "¡El campo etiqueta es obligatorio!";
+"secretEmpty" = "¡El campo secreto es obligatorio!";
+"passwordEmpty" = "¡El campo contraseña es obligatorio!";
+"mnemonicEmpty" = "¡El campo frase mnemónica es obligatorio!";
+"dataEmpty" = "¡El campo datos es obligatorio!";
+"descriptorEmpty" = "¡El campo descriptor es obligatorio!";
+"secretTooLong" = "¡El secreto es demasiado largo!";
+"passwordTooLong" = "¡La contraseña es demasiado larga (máx. 255 bytes)!";
+"mnemonicTooLong" = "¡La frase mnemónica es demasiado larga (máx. 255 bytes)!";
+"mnemonicWrongFormat" = "¡La frase mnemónica tiene un formato incorrecto!";
+"dataTooLong" = "¡Los datos son demasiado largos (máx. 65536 bytes)!";
+"cardLabelTooLong" = "La etiqueta de la tarjeta es demasiado larga (máx. 64 bytes)";
+"labelTooLong" = "¡La etiqueta es demasiado larga (máx. 127 bytes)!";
+"loginTooLong" = "¡El usuario es demasiado largo (máx. 255 bytes)!";
+"urlTooLong" = "¡La URL es demasiado larga (máx. 255 bytes)!";
+"passphraseTooLong" = "¡La frase de contraseña es demasiado larga (máx. 255 bytes)!";
+"descriptorTooLong" = "¡El descriptor es demasiado largo (máx. 65535 bytes)!";
+"secretTooLongForV1" = "¡El contenido es demasiado largo para Seedkeeper v1 (máx. 255 bytes)!";
+"noCharSetSelected" = "Por favor, seleccione al menos un conjunto de caracteres";
+"backupMultipleNFCSessionNote" = "Nota: ¡pueden ser necesarias varias sesiones NFC, ya que está respaldando una gran cantidad de secretos!";
+"failedInfoTtile" = "Copia de seguridad fallida";
+"failedInfoSubtitle" = "Hubo algunos problemas durante la copia de seguridad";
+"backupSecretsExported" = "Número de secretos exportados: ";
+"numberSecretsToBackup" = "Número de secretos a respaldar: ";
+"numberSkippedSecrets" = "Número de secretos ya guardados en el respaldo: ";
+"backupSecretsImported" = "Número de secretos importados: ";
+"backupExportingProgressBar" = "Exportando secretos…";
+"backupImportingProgressBar" = "Importando secretos…";
+"urlNoCardYet" = "https://satochip.io/product/seedkeeper/";
+"urlHowToUse" = "https://satochip.io/setup-use-seedkeeper-on-mobile/";
+"urlTerms" = "https://satochip.io/terms-of-service/";
+"urlPrivacy" = "https://satochip.io/privacy-policy/";
+"urlProducts" = "https://satochip.io/shop/";
