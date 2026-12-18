@@ -73,6 +73,7 @@
 		D0C939D82BD6A35900F2A17B /* Validator.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C939D72BD6A35900F2A17B /* Validator.swift */; };
 		D0C939E02BD6AB4700F2A17B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D0C939DB2BD6AB4700F2A17B /* Localizable.strings */; };
 		D0C939E12BD6AB4700F2A17B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D0C939DE2BD6AB4700F2A17B /* Localizable.strings */; };
+		0E5A00012D10000000000004 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0E5A00012D10000000000002 /* Localizable.strings */; };
 		D0D832372C20A8B400AE2984 /* CardState+Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D832362C20A8B400AE2984 /* CardState+Backup.swift */; };
 		D0D832392C20AA3500AE2984 /* CardState+Pin.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D832382C20AA3500AE2984 /* CardState+Pin.swift */; };
 		D0D8323B2C20AA9200AE2984 /* CardState+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0D8323A2C20AA9200AE2984 /* CardState+Helpers.swift */; };
@@ -187,6 +188,7 @@
 		D0C939D72BD6A35900F2A17B /* Validator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Validator.swift; sourceTree = "<group>"; };
 		D0C939DA2BD6AB4700F2A17B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Localizable.strings; sourceTree = "<group>"; };
 		D0C939DD2BD6AB4700F2A17B /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = Localizable.strings; sourceTree = "<group>"; };
+		0E5A00012D10000000000001 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = Localizable.strings; sourceTree = "<group>"; };
 		D0D832362C20A8B400AE2984 /* CardState+Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardState+Backup.swift"; sourceTree = "<group>"; };
 		D0D832382C20AA3500AE2984 /* CardState+Pin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardState+Pin.swift"; sourceTree = "<group>"; };
 		D0D8323A2C20AA9200AE2984 /* CardState+Helpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CardState+Helpers.swift"; sourceTree = "<group>"; };
@@ -422,6 +424,7 @@
 			children = (
 				D0C939DC2BD6AB4700F2A17B /* en.lproj */,
 				D0C939DF2BD6AB4700F2A17B /* fr.lproj */,
+				0E5A00012D10000000000003 /* es.lproj */,
 			);
 			path = Localization;
 			sourceTree = "<group>";
@@ -440,6 +443,14 @@
 				D0C939DE2BD6AB4700F2A17B /* Localizable.strings */,
 			);
 			path = fr.lproj;
+			sourceTree = "<group>";
+		};
+		0E5A00012D10000000000003 /* es.lproj */ = {
+			isa = PBXGroup;
+			children = (
+				0E5A00012D10000000000002 /* Localizable.strings */,
+			);
+			path = es.lproj;
 			sourceTree = "<group>";
 		};
 		D0E4337B2BD3F978008DBAA6 /* Journeys */ = {
@@ -628,6 +639,7 @@
 				en,
 				Base,
 				fr,
+				es,
 			);
 			mainGroup = D0BA41312BCFDDF000FD25B9;
 			packageReferences = (
@@ -657,6 +669,7 @@
 				D0BA41452BCFDDF300FD25B9 /* Preview Assets.xcassets in Resources */,
 				D0E433942BD3FBE8008DBAA6 /* OpenSans-SemiBold.ttf in Resources */,
 				D0C939E12BD6AB4700F2A17B /* Localizable.strings in Resources */,
+				0E5A00012D10000000000004 /* Localizable.strings in Resources */,
 				D07141682BF26E0200A4939A /* OpenSans-Light.ttf in Resources */,
 				D07141672BF26DFF00A4939A /* OpenSans-Medium.ttf in Resources */,
 				D0E433952BD3FBE8008DBAA6 /* Poppins-Bold.ttf in Resources */,
@@ -835,6 +848,14 @@
 			isa = PBXVariantGroup;
 			children = (
 				D0C939DD2BD6AB4700F2A17B /* fr */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		0E5A00012D10000000000002 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				0E5A00012D10000000000001 /* es */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
